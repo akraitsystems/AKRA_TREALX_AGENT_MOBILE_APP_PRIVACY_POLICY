@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete Account | TREALX Agent App</title>
+<meta name="description" content="Request deletion of your TREALX Agent App account. TREALX is operated by AKRA TREALX PRIVATE LIMITED.">
+<link rel="icon" type="image/png" href="../logo.png">
+<style>
+  :root { --navy:#0f1010; --navy2:#1c1c1c; --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --gold:#a38937; --gold-d:#7d6a24; --gold-dd:#675719; --danger:#b91c1c; --danger-d:#991b1b; --redbg:#fdecec; --redline:#f5b5b5; --ok:#1b7f3b; --field:#f1f3f8; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; line-height:1.5; }
+  .hidden { display:none !important; }
+
+  .layout { min-height:100vh; display:grid; grid-template-columns:500px 1fr; }
+
+  /* ---------- left panel ---------- */
+  .side { background:var(--navy); color:#fff; padding:44px 56px; display:flex; flex-direction:column; }
+  .side .logo { width:190px; height:auto; display:block; }
+  .side .mid { margin:auto 0; padding:36px 0; }
+  .side .bar { width:40px; height:2px; background:var(--gold); margin-bottom:26px; }
+  .side h1 { font-size:2rem; margin:0 0 14px; font-weight:700; letter-spacing:-.4px; line-height:1.2; }
+  .side p.lead { margin:0; color:#b4b4b4; font-size:.95rem; max-width:350px; }
+  .feats { margin:40px 0 0; padding:0; list-style:none; border-left:1px solid #2e2e2e; }
+  .feats li { display:flex; gap:16px; padding:13px 0 13px 22px; }
+  .feats .ic { flex:none; width:36px; height:36px; border-radius:50%; background:var(--navy2); border:1px solid #2e2e2e; display:flex; align-items:center; justify-content:center; color:#d9c987; }
+  .feats b { display:block; font-size:.92rem; font-weight:600; }
+  .feats span { font-size:.88rem; color:#9b9b9b; }
+  .retain { margin:18px 0 0; font-size:.8rem; color:#8c8c8c; max-width:360px; }
+  .side .foot { border-top:1px solid #2e2e2e; padding-top:20px; font-size:.82rem; color:#8c8c8c; }
+  .side .foot div + div { margin-top:4px; }
+
+  /* ---------- right panel ---------- */
+  .main { display:flex; align-items:center; justify-content:center; padding:40px 32px; }
+  .box { width:100%; max-width:672px; }
+  .head { padding-bottom:22px; border-bottom:1px solid var(--line); }
+  .head h2 { margin:0; font-size:1.35rem; font-weight:600; }
+  .head p { margin:4px 0 0; font-size:.93rem; color:var(--muted); }
+
+  .panel { border:1px solid var(--line); border-radius:12px; padding:24px; margin-top:26px; }
+  label.lbl { display:block; font-size:.9rem; font-weight:500; margin:0 0 8px; }
+  label.lbl i { color:var(--danger); font-style:normal; margin-left:6px; }
+  .fld + .fld { margin-top:18px; }
+  input[type=text], input[type=email], input[type=password], textarea {
+    width:100%; padding:11px 14px; font:inherit; color:var(--ink); background:var(--field); border:1px solid transparent; border-radius:8px;
+  }
+  textarea { min-height:90px; resize:vertical; }
+  input:focus, textarea:focus { outline:2px solid var(--gold); outline-offset:1px; background:#fff; border-color:#e3dcc0; }
+  .pw { position:relative; }
+  .pw input { padding-right:44px; }
+  .pw button { position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:0; padding:6px; cursor:pointer; color:#4b5563; display:flex; }
+
+  .actions { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:20px; padding-top:20px; border-top:1px solid var(--line); flex-wrap:wrap; }
+  .actions small { color:var(--muted); font-size:.78rem; }
+  .actions small i { color:var(--danger); font-style:normal; }
+  .btns { display:flex; gap:12px; margin-left:auto; }
+  button.btn { font:inherit; font-weight:600; font-size:.92rem; border-radius:8px; padding:11px 28px; cursor:pointer; border:1px solid var(--gold-d); background:var(--gold-d); color:#fff; display:inline-flex; align-items:center; gap:8px; }
+  button.btn:hover:not(:disabled) { background:var(--gold-dd); }
+  button.btn.ghost { background:#fff; color:var(--ink); border-color:var(--line); }
+  button.btn.danger { background:var(--danger); border-color:var(--danger); }
+  button.btn.danger:hover:not(:disabled) { background:var(--danger-d); }
+  button.btn:disabled { opacity:.5; cursor:not-allowed; }
+
+  .warn { display:flex; gap:12px; background:var(--redbg); border:1px solid var(--redline); border-radius:10px; padding:14px 16px; }
+  .warn svg { flex:none; margin-top:2px; }
+  .warn b { display:block; color:var(--danger); font-size:.95rem; }
+  .warn span { font-size:.86rem; color:#4b2a2a; }
+  .acct { display:flex; justify-content:space-between; align-items:center; gap:12px; background:#f6f4ec; border:1px solid var(--line); border-radius:10px; padding:11px 14px; margin-top:14px; }
+  .acct small { font-size:.7rem; letter-spacing:.14em; color:var(--muted); font-weight:600; }
+  .acct strong { font-size:.9rem; word-break:break-all; text-align:right; }
+  .check { display:flex; gap:10px; align-items:center; cursor:pointer; font-size:.9rem; }
+  .check input { width:17px; height:17px; accent-color:var(--danger); }
+  code { color:var(--danger); font-weight:800; font-family:inherit; }
+
+  .msg { padding:11px 14px; border-radius:8px; font-size:.88rem; margin-top:14px; display:none; }
+  .msg.err { display:block; background:var(--redbg); color:var(--danger); }
+  .done { text-align:center; padding:22px 0 12px; }
+  .done .tick { width:54px; height:54px; border-radius:50%; background:#e7f6ec; color:var(--ok); display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px; }
+  .done h3 { margin:0 0 6px; font-size:1.1rem; }
+  .done p { margin:0; color:var(--muted); font-size:.92rem; }
+
+  @media (max-width:900px) {
+    .layout { grid-template-columns:1fr; }
+    .side { padding:26px 24px; }
+    .side .logo { width:160px; }
+    .side .mid { padding:24px 0 8px; margin:0; }
+    .side .foot { display:none; }
+    .feats.sign, #sideSignin .retain { display:none; }
+    #sideConfirm .feats { margin-top:22px; }
+    .main { padding:28px 18px 40px; }
+    .panel { padding:18px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ============ LEFT PANEL ============ -->
+  <aside class="side">
+    <img class="logo" src="../logo.png" alt="TREALX – Trusted Real Estate Solutions">
+
+    <!-- before sign-in -->
+    <div class="mid" id="sideSignin">
+      <div class="bar"></div>
+      <h1>Delete your account</h1>
+      <p class="lead">Sign in to your TREALX Agent account to verify your identity and request deletion of your account.</p>
+      <ul class="feats sign">
+        <li><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div><b>Verify your identity</b><span>Sign in with your TREALX Agent credentials</span></div></li>
+        <li><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div>
+          <div><b>Review &amp; confirm</b><span>See what will be deleted before you submit</span></div></li>
+        <li><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><b>We follow up</b><span>Our team processes your request</span></div></li>
+      </ul>
+    </div>
+
+    <!-- after sign-in -->
+    <div class="mid hidden" id="sideConfirm">
+      <div class="bar"></div>
+      <h1>What will be deleted</h1>
+      <p class="lead">Review what is removed with your account before you confirm your request.</p>
+      <ul class="feats">
+        <li><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+          <div><b>Profile &amp; account</b><span>Your profile, login credentials and personal details are removed.</span></div></li>
+        <li><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
+          <div><b>Property updates &amp; intake</b><span>Price updates, field receipts and property intake records linked to your login.</span></div></li>
+        <li><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+          <div><b>CRM contacts &amp; attachments</b><span>Contacts, notes and files you added will no longer be accessible to you.</span></div></li>
+        <li><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+          <div><b>Visits &amp; activity</b><span>Company and project visits and your activity history cannot be recovered.</span></div></li>
+      </ul>
+      <p class="retain">Some information may be retained where required for legal, regulatory, security, dispute-resolution or record-keeping purposes.</p>
+    </div>
+
+    <div class="foot">
+      <div>AKRA TREALX PRIVATE LIMITED</div>
+      <div>info@trealx.com</div>
+    </div>
+  </aside>
+
+  <!-- ============ RIGHT PANEL ============ -->
+  <main class="main"><div class="box">
+
+    <div class="head">
+      <h2 id="pageTitle">Sign In</h2>
+      <p id="heroText">Verify your identity to request deletion of your TREALX Agent account</p>
+    </div>
+
+    <!-- STEP 1: sign in -->
+    <form id="loginForm" novalidate>
+      <div class="panel">
+        <div class="fld">
+          <label class="lbl" for="email">Email Address <i>*</i></label>
+          <input id="email" type="email" autocomplete="username">
+        </div>
+        <div class="fld">
+          <label class="lbl" for="password">Password <i>*</i></label>
+          <div class="pw">
+            <input id="password" type="password" autocomplete="current-password">
+            <button type="button" id="togglePw" aria-label="Show password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="msg" id="loginMsg" role="alert"></div>
+      </div>
+      <div class="actions">
+        <small>Fields marked with <i>*</i> are required.</small>
+        <div class="btns"><button type="submit" class="btn" id="loginBtn">Sign in</button></div>
+      </div>
+    </form>
+
+    <!-- STEP 2: confirm -->
+    <form id="deleteForm" class="hidden" novalidate>
+      <div class="panel">
+        <div class="warn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+          <div><b>This action is permanent</b><span>Deleting your account cannot be undone. Once confirmed, your request is sent to our team to remove your data.</span></div>
+        </div>
+
+        <div class="acct"><small>ACCOUNT</small><strong id="acctEmail"></strong></div>
+
+        <div class="fld" style="margin-top:18px">
+          <label class="lbl" for="comment">Reason for leaving <i>*</i></label>
+          <textarea id="comment" maxlength="1000" placeholder="Tell us why you'd like to delete this account."></textarea>
+        </div>
+        <div class="fld">
+          <label class="check"><input type="checkbox" id="ack"> <span>I understand this action is permanent and cannot be undone.</span></label>
+        </div>
+        <div class="fld">
+          <label class="lbl" for="confirm">Type <code>DELETE</code> to confirm</label>
+          <input id="confirm" type="text" placeholder="DELETE" autocomplete="off" autocapitalize="characters">
+        </div>
+        <div class="msg" id="deleteMsg" role="alert"></div>
+      </div>
+      <div class="actions">
+        <small>Fields marked with <i>*</i> are required.</small>
+        <div class="btns">
+          <button type="button" class="btn ghost" id="cancelBtn">← Cancel</button>
+          <button type="submit" class="btn danger" id="submitBtn" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
+            <span id="submitLabel">Delete Account</span>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- STEP 3: done -->
+    <div id="done" class="panel done hidden">
+      <div class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+      <h3>Request submitted</h3>
+      <p>Your account deletion request has been submitted. Our team will review it and follow up with you. You have been signed out.</p>
+    </div>
+
+  </div></main>
+</div>
+
+<script>
+(function () {
+  // Same backend the TREALX Agent app uses (src/services/apiService.ts):
+  //   login  -> POST {ROOT_URL}/auth/login        (root-level, NOT under /api)
+  //   delete -> POST {ROOT_URL}/api/add-data      RequestParamType "AddDeleteRequest"
+  var ROOT_URL = "https://akra-common-api-s1mr.onrender.com";
+  var API_URL = ROOT_URL + "/api";
+
+  var state = { token: null, userId: null };
+  var $ = function (id) { return document.getElementById(id); };
+  var SIGNIN_SUB = "Verify your identity to request deletion of your TREALX Agent account";
+
+  function show(el, text) { el.textContent = text; el.className = "msg err"; }
+  function clear(el) { el.textContent = ""; el.className = "msg"; }
+  function setHead(title, sub) { $("pageTitle").textContent = title; $("heroText").textContent = sub; }
+  function setSide(confirm) {
+    $("sideSignin").classList.toggle("hidden", confirm);
+    $("sideConfirm").classList.toggle("hidden", !confirm);
+  }
+
+  async function post(url, body, token) {
+    var headers = { "Content-Type": "application/json" };
+    if (token) headers.Authorization = "Bearer " + token;
+    var res;
+    try {
+      res = await fetch(url, { method: "POST", headers: headers, body: JSON.stringify(body) });
+    } catch (netErr) {
+      // fetch only throws on network failure or when the browser blocks the call (CORS).
+      console.error("API call failed:", url, netErr);
+      throw new Error("Could not reach the server (network or CORS blocked). Open the browser console (F12) for details.");
+    }
+    var data = null;
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok || (data && data.success === false)) {
+      console.error("API error", res.status, data);
+      var m = (data && (data.message || data.Message || data.error || data.Error)) || "Request failed (" + res.status + ").";
+      throw new Error(res.status === 401 ? "Invalid email or password." : m);
+    }
+    return data;
+  }
+
+  // Mirrors normalizeAuthResponse() in the app: { success, data: { accessToken, user: {...} } }
+  function readAuth(raw) {
+    var env = raw && raw.data && typeof raw.data === "object" ? raw.data : (raw || {});
+    var u = env.user && typeof env.user === "object" ? env.user : {};
+    var full = u.fullName || u.FullName || env.fullName || env.FullName || "";
+    var first = u.firstName || u.FirstName || env.firstName || env.FirstName || "";
+    var last = u.lastName || u.LastName || env.lastName || env.LastName || "";
+    if (!first && !last && full) {
+      var parts = String(full).trim().split(/\s+/);
+      first = parts[0]; last = parts.slice(1).join(" ");
+    }
+    return {
+      token: env.BearerToken || env.bearerToken || env.token || env.Token || env.accessToken || env.AccessToken || env.jwt || env.jwtToken,
+      id: u.nodeUserId || u.Id || u.id || env.Id || env.id,
+      email: u.Email || u.email || env.Email || env.email,
+      name: [first, last].filter(Boolean).join(" ")
+    };
+  }
+
+  // Enable the delete button only when checkbox ticked, DELETE typed and reason given.
+  function refreshButton() {
+    $("submitBtn").disabled = !($("ack").checked && $("confirm").value.trim() === "DELETE" && $("comment").value.trim());
+  }
+  ["ack", "confirm", "comment"].forEach(function (id) {
+    $(id).addEventListener("input", refreshButton);
+    $(id).addEventListener("change", refreshButton);
+  });
+
+  $("togglePw").addEventListener("click", function () {
+    var pw = $("password");
+    pw.type = pw.type === "password" ? "text" : "password";
+  });
+
+  function reset() {
+    state = { token: null, userId: null };
+    $("ack").checked = false; $("confirm").value = ""; $("comment").value = "";
+    $("password").value = "";
+    clear($("deleteMsg")); clear($("loginMsg"));
+    $("submitLabel").textContent = "Delete Account";
+    refreshButton();
+  }
+
+  // ---- Step 1: POST /auth/login ----
+  $("loginForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var email = $("email").value.trim(), password = $("password").value;
+    var msg = $("loginMsg"), btn = $("loginBtn");
+    clear(msg);
+    if (!email || !password) return show(msg, "Please enter your email and password.");
+
+    btn.disabled = true; btn.textContent = "Signing in…";
+    try {
+      var raw = await post(ROOT_URL + "/auth/login", { userName: email, password: password });
+      var auth = readAuth(raw);
+      if (!auth.token || !auth.id) throw new Error("Sign-in failed. Please try again.");
+      state.token = auth.token;
+      state.userId = auth.id;
+
+      setHead("Delete your account",
+        (auth.name ? "Hi " + auth.name + ", we're" : "We're") + " sorry to see you go. Please review the details before continuing.");
+      $("acctEmail").textContent = auth.email || email;
+
+      $("loginForm").classList.add("hidden");
+      $("deleteForm").classList.remove("hidden");
+      setSide(true);
+      $("password").value = "";
+    } catch (err) {
+      show(msg, err.message || "Unable to sign in right now.");
+    } finally {
+      btn.disabled = false; btn.textContent = "Sign in";
+    }
+  });
+
+  // ---- Step 2: POST /api/add-data  AddDeleteRequest ----
+  $("deleteForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var msg = $("deleteMsg"), btn = $("submitBtn");
+    clear(msg);
+    if (btn.disabled) return;
+
+    btn.disabled = true; $("submitLabel").textContent = "Submitting…";
+    try {
+      await post(API_URL + "/add-data", {
+        RequestParamType: "AddDeleteRequest",
+        json: { UserId: state.userId, Comment: $("comment").value.trim() }
+      }, state.token);
+
+      reset();
+      setSide(false);
+      $("deleteForm").classList.add("hidden");
+      $("done").classList.remove("hidden");
+      setHead("Request received", "Thank you. Your request has been submitted.");
+    } catch (err) {
+      show(msg, err.message || "Unable to submit your request right now.");
+      $("submitLabel").textContent = "Delete Account";
+      refreshButton();
+    }
+  });
+
+  $("cancelBtn").addEventListener("click", function () {
+    reset();
+    setSide(false);
+    $("deleteForm").classList.add("hidden");
+    $("loginForm").classList.remove("hidden");
+    setHead("Sign In", SIGNIN_SUB);
+  });
+})();
+</script>
+</body>
+</html>

@@ -14,8 +14,8 @@
 
   <style>
     :root {
-      --primary: #0d1b2a;
-      --accent: #a38a38;
+      --primary: #0f1010;
+      --accent: #a38937;
       --accent-dark: #7d6a24;
       --background: #f7f8fc;
       --card: #ffffff;
@@ -53,27 +53,12 @@
       margin: 0 auto;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    .brand img {
-      width: 44px;
-      height: 44px;
-      background: #fff;
-      border-radius: 10px;
-      padding: 4px;
-    }
-
-    .brand span {
-      opacity: 0.85;
+    .logo {
+      display: block;
+      width: 220px;
+      max-width: 70%;
+      height: auto;
+      margin-bottom: 26px;
     }
 
     h1 {
@@ -272,10 +257,7 @@
 
   <header class="header">
     <div class="header-container">
-      <div class="brand">
-        <img src="data:image/png;base64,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" alt="TREALX logo" />
-        <span>TREALX &ndash; Trusted Real Estate Solutions</span>
-      </div>
+      <img class="logo" src="logo.png" alt="TREALX – Trusted Real Estate Solutions" />
 
       <h1>Privacy Policy</h1>
 
@@ -283,7 +265,7 @@
 
       <div class="meta">
         <span>Effective Date: 30 November 2026</span>
-        <span>Last Updated: 30 November 2026</span>
+        <span>Last Updated: 1 December 2026</span>
         <span>Version: 1.0</span>
       </div>
     </div>
@@ -703,25 +685,31 @@
       <h2>13. Account Deactivation and Deletion</h2>
 
       <p>
-        TREALX is planning to implement dedicated in-app account deactivation
-        and account deletion functionality.
+        You can request deletion of your TREALX Agent App account at any time
+        using any of the following options:
       </p>
 
-      <p>
-        Until this functionality is available, users may submit an account
-        deletion request through:
-      </p>
+      <ul>
+        <li>
+          <strong>In the app:</strong> open <em>Profile</em> and choose
+          <em>Delete Account</em>.
+        </li>
+        <li>
+          <strong>On the web:</strong> visit our
+          <a href="delete-account/">Delete Account page</a>, sign in with your
+          account and submit your request.
+        </li>
+        <li>
+          <strong>By email:</strong>
+          <a href="mailto:info@trealx.com?subject=Account%20Deletion%20Request%20-%20TREALX%20Agent%20App">info@trealx.com</a>
+          &ndash; please include your registered mobile number or email address
+          and identify the account you wish to delete.
+        </li>
+      </ul>
 
       <p>
-        <strong>Email:</strong>
-        <a href="mailto:info@trealx.com?subject=Account%20Deletion%20Request%20-%20TREALX%20Agent%20App">info@trealx.com</a>
-      </p>
-
-      <p>
-        Please include your registered mobile number or email address and
-        identify the account you wish to delete. We may request reasonable
-        verification to confirm that the request is made by the account holder
-        or an authorised representative.
+        We may request reasonable verification to confirm that the request is
+        made by the account holder or an authorised representative.
       </p>
 
       <p>
@@ -735,12 +723,6 @@
         Where information is retained, it will be handled according to
         applicable requirements.
       </p>
-
-      <div class="notice warn">
-        <strong>Important:</strong> Dedicated in-app deletion functionality is
-        not currently confirmed as implemented. This section must be updated
-        once the functionality and associated deletion workflow are released.
-      </div>
     </section>
 
     <section>
@@ -959,7 +941,7 @@
     <br />
     Building a trusted real estate ecosystem through technology, transparency and collaboration.
     <br /><br />
-    AKRA TREALX PRIVATE LIMITED &middot; Privacy Policy &middot; Version 1.0 &middot; Last Updated: 30 November 2026
+    AKRA TREALX PRIVATE LIMITED &middot; Privacy Policy &middot; Version 1.0 &middot; Last Updated: 1 December 2026
   </footer>
 
 </body>
